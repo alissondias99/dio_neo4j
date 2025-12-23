@@ -1,0 +1,67 @@
+":begin
+CREATE CONSTRAINT UNIQUE_IMPORT_NAME FOR (node:`UNIQUE IMPORT LABEL`) REQUIRE (node.`UNIQUE IMPORT ID`) IS UNIQUE;
+:commit
+CALL db.awaitIndexes(300);
+:begin
+UNWIND [{_id:0, properties:{name:"Morgan Freeman"}}, {_id:5, properties:{name:"Matthew McConaughey"}}, {_id:10, properties:{name:"Marilyn Monroe"}}, {_id:15, properties:{name:"Ellen Burstyn"}}, {_id:20, properties:{name:"Charlize Theron"}}, {_id:25, properties:{name:"Humphrey Bogart"}}, {_id:30, properties:{name:"Anthony Hopkins"}}, {_id:35, properties:{name:"Rumi Hiiragi"}}, {_id:40, properties:{name:"Viggo Mortensen"}}, {_id:45, properties:{name:"Ayrton Senna"}}, {_id:50, properties:{name:"Bryan Cranston"}}, {_id:55, properties:{name:"Louis Hofmann"}}, {_id:60, properties:{name:"Steve Carell"}}, {_id:65, properties:{name:"Carla Gugino"}}, {_id:70, properties:{name:"Cillian Murphy"}}, {_id:75, properties:{name:"Adam Scott"}}, {_id:80, properties:{name:"Daisy Edgar-Jones"}}, {_id:85, properties:{name:"Hailee Steinfeld "}}, {_id:90, properties:{name:"Emilia Clarke"}}, {_id:95, properties:{name:"Jared Harris"}}] AS row
+CREATE (n:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row._id}) SET n += row.properties SET n:actor;
+UNWIND [{_id:2, properties:{name:"Frank Darabont"}}, {_id:7, properties:{name:"Christopher Nolan"}}, {_id:12, properties:{name:"Billy Wilder"}}, {_id:17, properties:{name:"William Friedkin"}}, {_id:22, properties:{name:"George Miller"}}, {_id:27, properties:{name:"Michael Curtiz"}}, {_id:32, properties:{name:"Jonathan Demme"}}, {_id:37, properties:{name:"Hayao Miyazaki"}}, {_id:42, properties:{name:"Peter Jackson"}}, {_id:47, properties:{name:"Asif Kapadia"}}, {_id:52, properties:{name:"Vince Gilligan"}}, {_id:57, properties:{name:"Baran bo Odar"}}, {_id:62, properties:{name:"Greg Daniels"}}, {_id:67, properties:{name:"Mike Flanagan"}}, {_id:72, properties:{name:"Steven Knight"}}, {_id:77, properties:{name:"Dan Erickson"}}, {_id:82, properties:{name:"Lenny Abrahamson"}}, {_id:87, properties:{name:"Christian Linke"}}, {_id:92, properties:{name:"David Benioff & D.B. Weiss"}}, {_id:97, properties:{name:"Craig Mazin"}}] AS row
+CREATE (n:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row._id}) SET n += row.properties SET n:director;
+UNWIND [{_id:51, properties:{name:"Breaking Bad"}}, {_id:56, properties:{name:"Dark"}}, {_id:61, properties:{name:"The Office"}}, {_id:66, properties:{name:"A Maldição da Residência Hill"}}, {_id:71, properties:{name:"Peaky Blinders"}}, {_id:76, properties:{name:"Severance"}}, {_id:81, properties:{name:"Normal People"}}, {_id:86, properties:{name:"Arcane"}}, {_id:91, properties:{name:"Game of Thrones"}}, {_id:96, properties:{name:"Chernobyl"}}] AS row
+CREATE (n:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row._id}) SET n += row.properties SET n:series;
+UNWIND [{_id:1, properties:{name:"Sonho de liberidade"}}, {_id:6, properties:{name:"Interestelar "}}, {_id:11, properties:{name:"Quanto Mais Quente Melhor"}}, {_id:16, properties:{name:"O Exorcista"}}, {_id:21, properties:{name:"Mad Max: Estrada da Fúria"}}, {_id:26, properties:{name:"Casablanca"}}, {_id:31, properties:{name:"O Silêncio dos Inocentes"}}, {_id:36, properties:{name:"A Viagem de Chihiro"}}, {_id:41, properties:{name:"O Senhor dos Anéis: O Retorno do Rei"}}, {_id:46, properties:{name:"Senna"}}] AS row
+CREATE (n:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row._id}) SET n += row.properties SET n:movie;
+UNWIND [{_id:4, properties:{tipo:"drama"}}, {_id:9, properties:{tipo:"Ficção Científica"}}, {_id:14, properties:{tipo:"Comédia"}}, {_id:19, properties:{tipo:"Terror"}}, {_id:24, properties:{tipo:"Ação"}}, {_id:29, properties:{tipo:"Romance"}}, {_id:34, properties:{tipo:"Suspense"}}, {_id:39, properties:{tipo:"Animação"}}, {_id:44, properties:{tipo:"Fantasia"}}, {_id:49, properties:{tipo:"Documentário"}}, {_id:54, properties:{tipo:"drama"}}, {_id:59, properties:{tipo:"Ficção Científica"}}, {_id:64, properties:{tipo:"Comédia"}}, {_id:69, properties:{tipo:"Terror"}}, {_id:74, properties:{tipo:"Ação"}}, {_id:79, properties:{tipo:"Suspense"}}, {_id:84, properties:{tipo:"Romance"}}, {_id:89, properties:{tipo:"Animação"}}, {_id:94, properties:{tipo:"Fantasia"}}, {_id:99, properties:{tipo:"Minissérie "}}] AS row
+CREATE (n:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row._id}) SET n += row.properties SET n:genre;
+UNWIND [{_id:3, properties:{name:"Alisson", rating:"muito bom"}}, {_id:8, properties:{name:"Alisson", rating:"muito bom"}}, {_id:13, properties:{name:"Alisson", rating:"muito bom"}}, {_id:18, properties:{name:"Alisson", rating:"muito bom"}}, {_id:23, properties:{name:"Alisson", rating:"muito bom"}}, {_id:28, properties:{name:"Alisson", rating:"muito bom"}}, {_id:33, properties:{name:"Alisson", rating:"muito bom"}}, {_id:38, properties:{name:"Alisson", rating:"muito bom"}}, {_id:43, properties:{name:"Alisson", rating:"muito bom"}}, {_id:48, properties:{name:"Alisson", rating:"muito bom"}}, {_id:53, properties:{name:"Alisson", rating:"muito bom"}}, {_id:58, properties:{name:"Alisson", rating:"muito bom"}}, {_id:63, properties:{name:"Alisson", rating:"muito bom"}}, {_id:68, properties:{name:"Alisson", rating:"muito bom"}}, {_id:73, properties:{name:"Alisson", rating:"muito bom"}}, {_id:78, properties:{name:"Alisson", rating:"muito bom"}}, {_id:83, properties:{name:"Alisson", rating:"muito bom"}}, {_id:88, properties:{name:"Alisson", rating:"muito bom"}}, {_id:93, properties:{name:"Alisson", rating:"muito bom"}}, {_id:98, properties:{name:"Alisson", rating:"muito bom"}}] AS row
+CREATE (n:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row._id}) SET n += row.properties SET n:user;
+:commit
+:begin
+UNWIND [{start: {_id:0}, end: {_id:1}, properties:{}}, {start: {_id:5}, end: {_id:6}, properties:{}}, {start: {_id:10}, end: {_id:11}, properties:{}}, {start: {_id:15}, end: {_id:16}, properties:{}}, {start: {_id:20}, end: {_id:21}, properties:{}}, {start: {_id:25}, end: {_id:26}, properties:{}}, {start: {_id:30}, end: {_id:31}, properties:{}}, {start: {_id:35}, end: {_id:36}, properties:{}}, {start: {_id:40}, end: {_id:41}, properties:{}}, {start: {_id:45}, end: {_id:46}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:ACTED_IN]->(end) SET r += row.properties;
+UNWIND [{start: {_id:51}, end: {_id:54}, properties:{}}, {start: {_id:56}, end: {_id:59}, properties:{}}, {start: {_id:61}, end: {_id:64}, properties:{}}, {start: {_id:66}, end: {_id:69}, properties:{}}, {start: {_id:71}, end: {_id:74}, properties:{}}, {start: {_id:76}, end: {_id:79}, properties:{}}, {start: {_id:81}, end: {_id:84}, properties:{}}, {start: {_id:86}, end: {_id:89}, properties:{}}, {start: {_id:91}, end: {_id:94}, properties:{}}, {start: {_id:96}, end: {_id:99}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:IN_GENRE]->(end) SET r += row.properties;
+UNWIND [{start: {_id:58}, end: {_id:56}, properties:{}}, {start: {_id:63}, end: {_id:61}, properties:{}}, {start: {_id:68}, end: {_id:66}, properties:{}}, {start: {_id:73}, end: {_id:71}, properties:{}}, {start: {_id:78}, end: {_id:76}, properties:{}}, {start: {_id:83}, end: {_id:81}, properties:{}}, {start: {_id:88}, end: {_id:86}, properties:{}}, {start: {_id:93}, end: {_id:91}, properties:{}}, {start: {_id:98}, end: {_id:96}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:WATCHED]->(end) SET r += row.properties;
+UNWIND [{start: {_id:1}, end: {_id:3}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:WACTHED]->(end) SET r += row.properties;
+UNWIND [{start: {_id:1}, end: {_id:4}, properties:{}}, {start: {_id:6}, end: {_id:9}, properties:{}}, {start: {_id:11}, end: {_id:14}, properties:{}}, {start: {_id:16}, end: {_id:19}, properties:{}}, {start: {_id:21}, end: {_id:24}, properties:{}}, {start: {_id:26}, end: {_id:29}, properties:{}}, {start: {_id:31}, end: {_id:34}, properties:{}}, {start: {_id:36}, end: {_id:39}, properties:{}}, {start: {_id:41}, end: {_id:44}, properties:{}}, {start: {_id:46}, end: {_id:49}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:IN_GENRE]->(end) SET r += row.properties;
+UNWIND [{start: {_id:52}, end: {_id:51}, properties:{}}, {start: {_id:57}, end: {_id:56}, properties:{}}, {start: {_id:62}, end: {_id:61}, properties:{}}, {start: {_id:67}, end: {_id:66}, properties:{}}, {start: {_id:72}, end: {_id:71}, properties:{}}, {start: {_id:77}, end: {_id:76}, properties:{}}, {start: {_id:82}, end: {_id:81}, properties:{}}, {start: {_id:87}, end: {_id:86}, properties:{}}, {start: {_id:92}, end: {_id:91}, properties:{}}, {start: {_id:97}, end: {_id:96}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:DIRECTED]->(end) SET r += row.properties;
+UNWIND [{start: {_id:2}, end: {_id:1}, properties:{}}, {start: {_id:7}, end: {_id:6}, properties:{}}, {start: {_id:12}, end: {_id:11}, properties:{}}, {start: {_id:17}, end: {_id:16}, properties:{}}, {start: {_id:22}, end: {_id:21}, properties:{}}, {start: {_id:27}, end: {_id:26}, properties:{}}, {start: {_id:32}, end: {_id:31}, properties:{}}, {start: {_id:37}, end: {_id:36}, properties:{}}, {start: {_id:42}, end: {_id:41}, properties:{}}, {start: {_id:47}, end: {_id:46}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:DIRECTED]->(end) SET r += row.properties;
+UNWIND [{start: {_id:50}, end: {_id:51}, properties:{}}, {start: {_id:55}, end: {_id:56}, properties:{}}, {start: {_id:60}, end: {_id:61}, properties:{}}, {start: {_id:65}, end: {_id:66}, properties:{}}, {start: {_id:70}, end: {_id:71}, properties:{}}, {start: {_id:75}, end: {_id:76}, properties:{}}, {start: {_id:80}, end: {_id:81}, properties:{}}, {start: {_id:85}, end: {_id:86}, properties:{}}, {start: {_id:90}, end: {_id:91}, properties:{}}, {start: {_id:95}, end: {_id:96}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:ACTED_IN]->(end) SET r += row.properties;
+UNWIND [{start: {_id:53}, end: {_id:51}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:WACTHED]->(end) SET r += row.properties;
+UNWIND [{start: {_id:6}, end: {_id:8}, properties:{}}, {start: {_id:11}, end: {_id:13}, properties:{}}, {start: {_id:16}, end: {_id:18}, properties:{}}, {start: {_id:21}, end: {_id:23}, properties:{}}, {start: {_id:26}, end: {_id:28}, properties:{}}, {start: {_id:31}, end: {_id:33}, properties:{}}, {start: {_id:36}, end: {_id:38}, properties:{}}, {start: {_id:41}, end: {_id:43}, properties:{}}, {start: {_id:46}, end: {_id:48}, properties:{}}] AS row
+MATCH (start:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.start._id})
+MATCH (end:`UNIQUE IMPORT LABEL`{`UNIQUE IMPORT ID`: row.end._id})
+CREATE (start)-[r:WATCHED]->(end) SET r += row.properties;
+:commit
+:begin
+MATCH (n:`UNIQUE IMPORT LABEL`)  WITH n LIMIT 20000 REMOVE n:`UNIQUE IMPORT LABEL` REMOVE n.`UNIQUE IMPORT ID`;
+:commit
+:begin
+DROP CONSTRAINT UNIQUE_IMPORT_NAME;
+:commit
+"
