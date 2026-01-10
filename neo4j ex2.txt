@@ -1,0 +1,39 @@
+// cria os nós e relacionamentos
+CREATE (:User {Nome: "Ana Souza,"})-[:ouviu]->(n1:Musica {Titulo: "Cyber City Night"})<-[:escreveu]-(:Artista {Nome: "Neon Horizon"}),
+(n1)-[:pertence]->(:`gênero` {tipo: "Synthwave"}),
+(:User {Nome: "Carlos Lima"})-[:ouviu]->(n5:Musica {Titulo: "Vento do Sul"})<-[:escreveu]-(:Artista {Nome: "Clara & O Mar"}),
+(n5)-[:pertence]->(:`gênero` {tipo: "Nova MPB"}),
+(:User {Nome: "Beatriz Mendes"})-[:ouviu]->(n9:Musica {Titulo: "Midnight Sax"})<-[:escreveu]-(:Artista {Nome: "The Blue Notes"}),
+(n9)-[:pertence]->(:`gênero` {tipo: "Jazz Fusion"}),
+(:Artista {Nome: "Velvet Echo"})-[:escreveu]->(:Musica {Titulo: "Broken Strings"})-[:pertence]->(:`gênero` {tipo: "Indie Rock"}),
+(:Artista {Nome: "Jorgao"})-[:escreveu]->(:Musica {Titulo: "Café na Chuva"})-[:pertence]->(:`gênero` {tipo: "Lofi"}),
+(:Artista {Nome: "Sublime pain"})-[:escreveu]->(:Musica {Titulo: "Neon Heart"})-[:pertence]->(:`gênero` {tipo: "emocore"})
+
+// Cria a regra de recomendação cruzada
+MATCH (g1:gênero {tipo: 'Nova MPB'})
+MATCH (g2:gênero {tipo: 'Synthwave'})
+MERGE (g1)-[:LEVA_A {motivo: 'Vibe similar, sonoridade diferente'}]->(g2)
+
+
+// Retorna a recomendação
+MATCH (u:User {Nome: 'Beatriz Mendes'})
+
+// 1. Pega o que o usuário curtiu e descobre o gênero original
+MATCH (u)-[:curtiu]->(m_origem:Musica)-[:pertence]->(g_origem:gênero)
+
+// 2. Faz o "salto" para o gênero alvo baseado na regra criada
+MATCH (g_origem)-[r:LEVA_A]->(g_alvo:gênero)
+
+// 3. Encontra músicas desse gênero alvo
+MATCH (rec:Musica)-[:pertence]->(g_alvo)
+
+// 4. Filtra para não recomendar o que ele já conhece
+WHERE NOT (u)-[:ouviu|curtiu]->(rec)
+
+// 5. Retorna a música e explica o porquê (opcional)
+RETURN 
+    rec.titulo AS Recomendacao, 
+    g_alvo.nome AS Genero_Novo, 
+    m_origem.titulo AS Baseado_Em,
+    r.motivo AS Motivo
+LIMIT 10
